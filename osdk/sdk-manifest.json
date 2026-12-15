@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-013-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic0130",
+  "ontologySha256": "d10d8a93d6fa1c1dd06c744fe77b0e59ea1f42992ed82c7503b794c90243c849",
+  "ontologyMetadataSha256": "629bd093ea20f511f655dd8ade55e0dfccd947227f943825af527b6d38760829",
+  "sdkTreeSha256": "55d44be07057f24fc458237a26a081b08fb2074bea38d4e1a522694d22340b49",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "214632af013bbc73ccc5423d7106f4f810797781ac1529a3bed8556a42a2f283"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "816806c8eedeec040c538889a727660a40be741cf21665159c11d95a0a23cffc"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0e8a756100792c5f30dff44cbdd98e40abf86506f5d3c3407daabbb15699e08b"
+    },
+    {
+      "path": "sdk/ontology/actions/advancePropagationPhase.ts",
+      "sha256": "3f4928c6976d644b6c22ecdc92abed93b3eac6915dbbd8b7a0a4c776d01e4259"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchNurseryStockShipment.ts",
+      "sha256": "fab18dd64bb48519ae6629abf5bc7c710ba43d1f7a8331f4a330e2aa7e14dc3a"
+    },
+    {
+      "path": "sdk/ontology/actions/initiatePropagationBatch.ts",
+      "sha256": "81fad23e293ff43ab995f62c1e9042d9d714512c3e9d11ff1b0324b1c0efe25f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPropagationSourceIntake.ts",
+      "sha256": "1305c20850b529b4641668c6b1256914d2bc6e13343e6c8a9d0c3558b9ca74e6"
+    },
+    {
+      "path": "sdk/ontology/actions/schedulePhytosanitaryInspection.ts",
+      "sha256": "3238f4477e7aa22cf403c071c025ec06e8a40b828dc088ec1da942706e82721f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6cdd81d3f9feee3f8fb41085de4a7e780b2c9d09ecc14992b327368c1669256e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9af127e0d098465d99ec61bcbbbadf843a5bbb2ad4c410c340f5bbbea63ada99"
+    },
+    {
+      "path": "sdk/ontology/objects/NurseryStockShipment.ts",
+      "sha256": "8cf6c0e64508e1985bdba6960ac364072c32efd591527afba10d18a7a85afb0f"
+    },
+    {
+      "path": "sdk/ontology/objects/NurseryZone.ts",
+      "sha256": "f30111f5ed437af650de963a516882f7d3acc3cf54c753987d490df97b6284a3"
+    },
+    {
+      "path": "sdk/ontology/objects/PhytosanitaryInspection.ts",
+      "sha256": "49686f40867fced8d96e4e0960a998e302402d0ac85141869e227127ff1d194c"
+    },
+    {
+      "path": "sdk/ontology/objects/PropagationBatch.ts",
+      "sha256": "612c1f70438003cc2827be73ab5246ef35f705497b95750d939fd0b9bcbeaf27"
+    },
+    {
+      "path": "sdk/ontology/objects/PropagationPhaseRecord.ts",
+      "sha256": "8bbe1a80e94b23bb6cc24b49eeecdc1a47831efc3261828b0ad0e740bf7ae014"
+    },
+    {
+      "path": "sdk/ontology/objects/PropagationSourceIntake.ts",
+      "sha256": "559bcbac3e3b12188bc4c8360dc981da108c7b5ce2cce198aedb95d55b65f241"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

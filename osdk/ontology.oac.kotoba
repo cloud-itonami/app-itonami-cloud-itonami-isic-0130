@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0130
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.plantpropagationnurseryops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0130")
+  (:iri-base "https://itonami.cloud/ns/plant-propagation-nursery-ops#")
+
+  (class :plant-propagation-nursery-ops/PropagationBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:plant-propagation-nursery-ops/DomainGovernedArtifact])
+    (:primary-key :plant-propagation-nursery-ops/batchId)
+    (:required [:plant-propagation-nursery-ops/batchId :plant-propagation-nursery-ops/propagationMethod :plant-propagation-nursery-ops/sourceMaterialRef :plant-propagation-nursery-ops/startDate :plant-propagation-nursery-ops/targetQuantity :plant-propagation-nursery-ops/rootingRatePercent :plant-propagation-nursery-ops/geneticFidelityScore :plant-propagation-nursery-ops/intakeId])
+    (:invariant "A PropagationBatch must transition through intake → propagation → rooting → establishment → hardening-off → inspection → shipment in strict")
+    (:meaning "governor-enforced state machine"))
+
+  (class :plant-propagation-nursery-ops/NurseryZone
+    (:extends [:kotoba/Resource])
+    (:implements [:plant-propagation-nursery-ops/DomainGovernedArtifact])
+    (:primary-key :plant-propagation-nursery-ops/zoneId)
+    (:required [:plant-propagation-nursery-ops/zoneId :plant-propagation-nursery-ops/zoneName :plant-propagation-nursery-ops/capacityUnits :plant-propagation-nursery-ops/currentOccupancy :plant-propagation-nursery-ops/climateControlled :plant-propagation-nursery-ops/lastInspectionDate :plant-propagation-nursery-ops/complianceStatus :plant-propagation-nursery-ops/batchId])
+    (:invariant "No NurseryStockShipment may be dispatched unless all associated PhytosanitaryInspection records show nonConformanceFlag = false and passRate")
+    (:meaning "regulatory compliance checkpoint"))
+
+  (class :plant-propagation-nursery-ops/PropagationSourceIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:plant-propagation-nursery-ops/DomainGovernedArtifact])
+    (:primary-key :plant-propagation-nursery-ops/intakeId)
+    (:required [:plant-propagation-nursery-ops/intakeId :plant-propagation-nursery-ops/supplierReference :plant-propagation-nursery-ops/materialType :plant-propagation-nursery-ops/quantityReceived :plant-propagation-nursery-ops/intakeDate :plant-propagation-nursery-ops/phytosanitaryCertificatePresent :plant-propagation-nursery-ops/quarantineRequired])
+    (:invariant "A PropagationBatch may not be assigned to a NurseryZone where currentOccupancy + targetQuantity exceeds capacityUnits.")
+    (:meaning "resource allocation constraint"))
+
+  (class :plant-propagation-nursery-ops/NurseryStockShipment
+    (:extends [:kotoba/Resource])
+    (:implements [:plant-propagation-nursery-ops/DomainGovernedArtifact])
+    (:primary-key :plant-propagation-nursery-ops/shipmentId)
+    (:required [:plant-propagation-nursery-ops/shipmentId :plant-propagation-nursery-ops/destinationReference :plant-propagation-nursery-ops/stockQuantity :plant-propagation-nursery-ops/shipDate :plant-propagation-nursery-ops/hardeningOffVerified :plant-propagation-nursery-ops/carrierReference :plant-propagation-nursery-ops/deliveryConfirmed :plant-propagation-nursery-ops/batchId])
+    (:invariant "Every state transition on any PropagationBatch or PropagationPhaseRecord must produce an append-only audit ledger entry; no entry may be mod")
+    (:meaning "immutable evidence trail"))
+
+  (class :plant-propagation-nursery-ops/PropagationPhaseRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:plant-propagation-nursery-ops/DomainGovernedArtifact])
+    (:primary-key :plant-propagation-nursery-ops/phaseRecordId)
+    (:required [:plant-propagation-nursery-ops/phaseRecordId :plant-propagation-nursery-ops/phaseName :plant-propagation-nursery-ops/startedAt :plant-propagation-nursery-ops/completedAt :plant-propagation-nursery-ops/successRatePercent :plant-propagation-nursery-ops/governorApproved :plant-propagation-nursery-ops/auditLedgerEntryRef :plant-propagation-nursery-ops/batchId])
+    (:invariant "No ActionType in this ontology may directly control greenhouse climate systems, irrigation/misting equipment, or grafting/cutting tools; the")
+    (:meaning "operational scope boundary"))
+
+  (class :plant-propagation-nursery-ops/PhytosanitaryInspection
+    (:extends [:kotoba/Resource])
+    (:implements [:plant-propagation-nursery-ops/DomainGovernedArtifact])
+    (:primary-key :plant-propagation-nursery-ops/inspectionId)
+    (:required [:plant-propagation-nursery-ops/inspectionId :plant-propagation-nursery-ops/inspectorReference :plant-propagation-nursery-ops/inspectionType :plant-propagation-nursery-ops/inspectionDate :plant-propagation-nursery-ops/passRatePercent :plant-propagation-nursery-ops/findingsSummary :plant-propagation-nursery-ops/nonConformanceFlag :plant-propagation-nursery-ops/zoneId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Record of a phytosanitary or genetic-fidelity inspection performed on nursery stock or propagation material."))
+
+  (relation :plant-propagation-nursery-ops/batchContainsPhase
+    (:from :plant-propagation-nursery-ops/PropagationBatch)
+    (:to :plant-propagation-nursery-ops/PropagationPhaseRecord)
+    (:foreign-key :plant-propagation-nursery-ops/batchId))
+
+  (relation :plant-propagation-nursery-ops/intakeFeedsBatch
+    (:from :plant-propagation-nursery-ops/PropagationSourceIntake)
+    (:to :plant-propagation-nursery-ops/PropagationBatch)
+    (:foreign-key :plant-propagation-nursery-ops/intakeId))
+
+  (relation :plant-propagation-nursery-ops/batchAssignedToZone
+    (:from :plant-propagation-nursery-ops/PropagationBatch)
+    (:to :plant-propagation-nursery-ops/NurseryZone)
+    (:foreign-key :plant-propagation-nursery-ops/batchId))
+
+  (relation :plant-propagation-nursery-ops/batchShippedAsStock
+    (:from :plant-propagation-nursery-ops/PropagationBatch)
+    (:to :plant-propagation-nursery-ops/NurseryStockShipment)
+    (:foreign-key :plant-propagation-nursery-ops/batchId))
+
+  (relation :plant-propagation-nursery-ops/zoneInspectedBy
+    (:from :plant-propagation-nursery-ops/NurseryZone)
+    (:to :plant-propagation-nursery-ops/PhytosanitaryInspection)
+    (:foreign-key :plant-propagation-nursery-ops/zoneId))
+
+  (action :plant-propagation-nursery-ops/register-propagation-source-intake
+    (:target :plant-propagation-nursery-ops/PropagationSourceIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new incoming propagation material intake with supplier reference, quantity, and phytosanitary certificate verification."))
+
+  (action :plant-propagation-nursery-ops/initiate-propagation-batch
+    (:target :plant-propagation-nursery-ops/PropagationBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new propagation batch from an approved source intake, specifying method parameters and target quantity."))
+
+  (action :plant-propagation-nursery-ops/advance-propagation-phase
+    (:target :plant-propagation-nursery-ops/PropagationPhaseRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record phase completion with success rate and request Governor approval for the next lifecycle stage."))
+
+  (action :plant-propagation-nursery-ops/schedule-phytosanitary-inspection
+    (:target :plant-propagation-nursery-ops/PhytosanitaryInspection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedule a phytosanitary or genetic-fidelity inspection for a nursery zone or batch."))
+
+  (action :plant-propagation-nursery-ops/dispatch-nursery-stock-shipment
+    (:target :plant-propagation-nursery-ops/NurseryStockShipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and dispatch an outbound shipment of hardened nursery stock after Governor verification."))
+
+)
