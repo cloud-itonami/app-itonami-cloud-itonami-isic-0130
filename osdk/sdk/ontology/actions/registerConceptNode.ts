@@ -8,26 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace advancePropagationPhase {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    auditLedgerEntryRef: {
-      displayName: 'AuditLedgerEntryRef';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    batchId: {
-      displayName: 'BatchId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    completedAt: {
-      displayName: 'CompletedAt';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,35 +59,35 @@ export namespace advancePropagationPhase {
       nullable: false;
       type: 'string';
     };
-    governorApproved: {
-      displayName: 'GovernorApproved';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    phaseName: {
-      displayName: 'PhaseName';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    phaseRecordId: {
-      displayName: 'PhaseRecordId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    startedAt: {
-      displayName: 'StartedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    successRatePercent: {
-      displayName: 'SuccessRatePercent';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,14 +104,16 @@ export namespace advancePropagationPhase {
   };
 
   /**
-   * Record phase completion with success rate and request Governor approval for the next lifecycle stage.
+   * Deterministically register a ISIC-0130 concept node from the official codebook.
    */
   export interface Params {
-    readonly auditLedgerEntryRef?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly batchId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -115,15 +123,15 @@ export namespace advancePropagationPhase {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly phaseName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phaseRecordId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly successRatePercent?: ActionParam.PrimitiveType<'double'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace advancePropagationPhase {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record phase completion with success rate and request Governor approval for the next lifecycle stage.
+     * Deterministically register a ISIC-0130 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: advancePropagationPhase.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<advancePropagationPhase.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Record phase completion with success rate and request Governor approval for the next lifecycle stage.
+ * Deterministically register a ISIC-0130 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [auditLedgerEntryRef]
- * @param {ActionParam.PrimitiveType<"string">} [batchId]
- * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [governorApproved]
- * @param {ActionParam.PrimitiveType<"string">} phaseName
- * @param {ActionParam.PrimitiveType<"string">} phaseRecordId
- * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
- * @param {ActionParam.PrimitiveType<"double">} [successRatePercent]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface advancePropagationPhase extends ActionDefinition<advancePropagationPhase.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'advancePropagationPhase';
-    description: 'Record phase completion with success rate and request Governor approval for the next lifecycle stage.';
-    displayName: 'Advance Propagation Phase';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-0130 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      PropagationPhaseRecord: {
+      Isic0130ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: advancePropagationPhase.ParamsDefinition;
-    rid: 'ri.action.advance-propagation-phase';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'advance-propagation-phase';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: advancePropagationPhase.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'advancePropagationPhase';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'advance-propagation-phase';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const advancePropagationPhase: advancePropagationPhase = {
-  apiName: 'advancePropagationPhase',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'advance-propagation-phase',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
