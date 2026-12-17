@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PropagationBatch } from './PropagationBatch.js';
+import type { Isic0130SchemeEntry } from './Isic0130SchemeEntry.js';
+import type { Isic0130CrosswalkEdge } from './Isic0130CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,58 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace NurseryStockShipment {
+export namespace Isic0130ConceptNode {
   export type PropertyKeys =
-    | 'batchId'
-    | 'carrierReference'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'deliveryConfirmed'
-    | 'destinationReference'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hardeningOffVerified'
-    | 'shipDate'
-    | 'shipmentId'
-    | 'stockQuantity'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceBatch: $SingleLinkAccessor<PropagationBatch>;
+    readonly crosswalkEdges: Isic0130CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0130SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CarrierReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly carrierReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeliveryConfirmed'
-     */
-    readonly deliveryConfirmed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DestinationReference'
-     */
-    readonly destinationReference: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,27 +91,33 @@ export namespace NurseryStockShipment {
     /**
      *   property status: active
      *
-     *   display name: 'HardeningOffVerified'
+     *   display name: 'HierarchyDepth'
      */
-    readonly hardeningOffVerified: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShipDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shipDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShipmentId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly shipmentId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StockQuantity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stockQuantity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +133,35 @@ export namespace NurseryStockShipment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<NurseryStockShipment, NurseryStockShipment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0130ConceptNode, Isic0130ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NurseryStockShipment.Props = keyof NurseryStockShipment.Props,
-  > = $Osdk.Instance<NurseryStockShipment, OPTIONS, K>;
+    K extends keyof Isic0130ConceptNode.Props = keyof Isic0130ConceptNode.Props,
+  > = $Osdk.Instance<Isic0130ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NurseryStockShipment.Props = keyof NurseryStockShipment.Props,
+    K extends keyof Isic0130ConceptNode.Props = keyof Isic0130ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface NurseryStockShipment extends $ObjectTypeDefinition {
+export interface Isic0130ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'NurseryStockShipment';
-  primaryKeyApiName: 'shipmentId';
+  apiName: 'Isic0130ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: NurseryStockShipment.ObjectSet;
-    props: NurseryStockShipment.Props;
-    linksType: NurseryStockShipment.Links;
-    strictProps: NurseryStockShipment.StrictProps;
-    requiredProps: 'shipmentId';
-    apiName: 'NurseryStockShipment';
-    description: 'Logistics record for outbound shipment of established nursery stock to buyers or transplant sites.';
-    displayName: 'Nursery Stock Shipment';
+    objectSet: Isic0130ConceptNode.ObjectSet;
+    props: Isic0130ConceptNode.Props;
+    linksType: Isic0130ConceptNode.Links;
+    strictProps: Isic0130ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic0130ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-0130 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,48 +169,49 @@ export interface NurseryStockShipment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceBatch: $ObjectMetadata.Link<PropagationBatch, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic0130CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic0130SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'shipmentId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalLabel'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CarrierReference'
+       *   display name: 'CanonicalTargetId'
        */
-      carrierReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeliveryConfirmed'
-       */
-      deliveryConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DestinationReference'
-       */
-      destinationReference: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,27 +233,33 @@ export interface NurseryStockShipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HardeningOffVerified'
+       *   display name: 'HierarchyDepth'
        */
-      hardeningOffVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShipDate'
+       *   display name: 'OntologyVerificationState'
        */
-      shipDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShipmentId'
+       *   display name: 'ParentConceptCode'
        */
-      shipmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StockQuantity'
+       *   display name: 'RepositoryAnchorId'
        */
-      stockQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +273,21 @@ export interface NurseryStockShipment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.NurseryStockShipment';
+    rid: 'ri.Isic0130ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'shipmentId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const NurseryStockShipment = {
+export const Isic0130ConceptNode = {
   type: 'object',
-  apiName: 'NurseryStockShipment',
+  apiName: 'Isic0130ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'shipmentId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.NurseryStockShipment',
+    rid: 'ri.Isic0130ConceptNode',
   },
-} satisfies NurseryStockShipment & { internalDoNotUseMetadata: { rid: string } } as NurseryStockShipment;
+} satisfies Isic0130ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic0130ConceptNode;

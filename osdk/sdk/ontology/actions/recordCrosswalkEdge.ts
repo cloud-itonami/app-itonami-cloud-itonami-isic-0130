@@ -8,17 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace dispatchNurseryStockShipment {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchId: {
-      displayName: 'BatchId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    carrierReference: {
-      displayName: 'CarrierReference';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,14 +29,8 @@ export namespace dispatchNurseryStockShipment {
       nullable: false;
       type: 'timestamp';
     };
-    deliveryConfirmed: {
-      displayName: 'DeliveryConfirmed';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    destinationReference: {
-      displayName: 'DestinationReference';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,29 +53,35 @@ export namespace dispatchNurseryStockShipment {
       nullable: false;
       type: 'string';
     };
-    hardeningOffVerified: {
-      displayName: 'HardeningOffVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    shipDate: {
-      displayName: 'ShipDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    shipmentId: {
-      displayName: 'ShipmentId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    stockQuantity: {
-      displayName: 'StockQuantity';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,18 +98,16 @@ export namespace dispatchNurseryStockShipment {
   };
 
   /**
-   * Create and dispatch an outbound shipment of hardened nursery stock after Governor verification.
+   * Record a verified crosswalk edge from ISIC-0130.
    */
   export interface Params {
-    readonly batchId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly carrierReference?: ActionParam.PrimitiveType<'string'> | null;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deliveryConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly destinationReference: ActionParam.PrimitiveType<'string'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -117,13 +115,15 @@ export namespace dispatchNurseryStockShipment {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hardeningOffVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly shipDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shipmentId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly stockQuantity: ActionParam.PrimitiveType<'integer'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace dispatchNurseryStockShipment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create and dispatch an outbound shipment of hardened nursery stock after Governor verification.
+     * Record a verified crosswalk edge from ISIC-0130.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: dispatchNurseryStockShipment.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<dispatchNurseryStockShipment.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Create and dispatch an outbound shipment of hardened nursery stock after Governor verification.
+ * Record a verified crosswalk edge from ISIC-0130.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [batchId]
- * @param {ActionParam.PrimitiveType<"string">} [carrierReference]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} [deliveryConfirmed]
- * @param {ActionParam.PrimitiveType<"string">} destinationReference
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hardeningOffVerified]
- * @param {ActionParam.PrimitiveType<"timestamp">} shipDate
- * @param {ActionParam.PrimitiveType<"string">} shipmentId
- * @param {ActionParam.PrimitiveType<"integer">} stockQuantity
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface dispatchNurseryStockShipment extends ActionDefinition<dispatchNurseryStockShipment.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'dispatchNurseryStockShipment';
-    description: 'Create and dispatch an outbound shipment of hardened nursery stock after Governor verification.';
-    displayName: 'Dispatch Nursery Stock Shipment';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-0130.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      NurseryStockShipment: {
+      Isic0130CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: dispatchNurseryStockShipment.ParamsDefinition;
-    rid: 'ri.action.dispatch-nursery-stock-shipment';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'dispatch-nursery-stock-shipment';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: dispatchNurseryStockShipment.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'dispatchNurseryStockShipment';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'dispatch-nursery-stock-shipment';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const dispatchNurseryStockShipment: dispatchNurseryStockShipment = {
-  apiName: 'dispatchNurseryStockShipment',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'dispatch-nursery-stock-shipment',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PropagationBatch } from './PropagationBatch.js';
+import type { Isic0130SchemeEntry } from './Isic0130SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PropagationSourceIntake {
+export namespace Isic0130Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeDate'
-    | 'intakeId'
-    | 'materialType'
-    | 'phytosanitaryCertificatePresent'
-    | 'quantityReceived'
-    | 'quarantineRequired'
-    | 'supplierReference'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly batches: PropagationBatch.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0130SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +70,39 @@ export namespace PropagationSourceIntake {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'ReceiptId'
      */
-    readonly intakeId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MaterialType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly materialType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhytosanitaryCertificatePresent'
+     *   display name: 'RootCid'
      */
-    readonly phytosanitaryCertificatePresent: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityReceived'
+     *   display name: 'SchemeEntryId'
      */
-    readonly quantityReceived: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuarantineRequired'
+     *   display name: 'StorageBackend'
      */
-    readonly quarantineRequired: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SupplierReference'
-     */
-    readonly supplierReference: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace PropagationSourceIntake {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PropagationSourceIntake, PropagationSourceIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0130Receipt, Isic0130Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PropagationSourceIntake.Props = keyof PropagationSourceIntake.Props,
-  > = $Osdk.Instance<PropagationSourceIntake, OPTIONS, K>;
+    K extends keyof Isic0130Receipt.Props = keyof Isic0130Receipt.Props,
+  > = $Osdk.Instance<Isic0130Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PropagationSourceIntake.Props = keyof PropagationSourceIntake.Props,
+    K extends keyof Isic0130Receipt.Props = keyof Isic0130Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PropagationSourceIntake extends $ObjectTypeDefinition {
+export interface Isic0130Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PropagationSourceIntake';
-  primaryKeyApiName: 'intakeId';
+  apiName: 'Isic0130Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PropagationSourceIntake.ObjectSet;
-    props: PropagationSourceIntake.Props;
-    linksType: PropagationSourceIntake.Links;
-    strictProps: PropagationSourceIntake.StrictProps;
-    requiredProps: 'intakeId';
-    apiName: 'PropagationSourceIntake';
-    description: 'Record of incoming plant propagation material (cuttings, scion wood, seed, tissue-culture explants) received at the nursery.';
-    displayName: 'Propagation Source Intake';
+    objectSet: Isic0130Receipt.ObjectSet;
+    props: Isic0130Receipt.Props;
+    linksType: Isic0130Receipt.Links;
+    strictProps: Isic0130Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0130Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0130.';
+    displayName: 'ISIC-0130 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface PropagationSourceIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batches: $ObjectMetadata.Link<PropagationBatch, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic0130SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'intakeId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +205,39 @@ export interface PropagationSourceIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeDate'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'ReceiptId'
        */
-      intakeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialType'
+       *   display name: 'RepositoryAnchorId'
        */
-      materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhytosanitaryCertificatePresent'
+       *   display name: 'RootCid'
        */
-      phytosanitaryCertificatePresent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityReceived'
+       *   display name: 'SchemeEntryId'
        */
-      quantityReceived: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuarantineRequired'
+       *   display name: 'StorageBackend'
        */
-      quarantineRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SupplierReference'
-       */
-      supplierReference: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface PropagationSourceIntake extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PropagationSourceIntake';
+    rid: 'ri.Isic0130Receipt';
     status: 'ACTIVE';
-    titleProperty: 'intakeId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PropagationSourceIntake = {
+export const Isic0130Receipt = {
   type: 'object',
-  apiName: 'PropagationSourceIntake',
+  apiName: 'Isic0130Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'intakeId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PropagationSourceIntake',
+    rid: 'ri.Isic0130Receipt',
   },
-} satisfies PropagationSourceIntake & { internalDoNotUseMetadata: { rid: string } } as PropagationSourceIntake;
+} satisfies Isic0130Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0130Receipt;

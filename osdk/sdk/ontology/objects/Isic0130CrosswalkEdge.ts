@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PropagationBatch } from './PropagationBatch.js';
+import type { Isic0130ConceptNode } from './Isic0130ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,52 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PropagationPhaseRecord {
+export namespace Isic0130CrosswalkEdge {
   export type PropertyKeys =
-    | 'auditLedgerEntryRef'
-    | 'batchId'
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApproved'
-    | 'phaseName'
-    | 'phaseRecordId'
-    | 'startedAt'
-    | 'successRatePercent'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<PropagationBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0130ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditLedgerEntryRef'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditLedgerEntryRef: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly batchId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CompletedAt'
-     */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,33 +82,33 @@ export namespace PropagationPhaseRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApproved'
+     *   display name: 'MappingRelation'
      */
-    readonly governorApproved: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseRecordId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseRecordId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuccessRatePercent'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly successRatePercent: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +124,35 @@ export namespace PropagationPhaseRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PropagationPhaseRecord, PropagationPhaseRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0130CrosswalkEdge, Isic0130CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PropagationPhaseRecord.Props = keyof PropagationPhaseRecord.Props,
-  > = $Osdk.Instance<PropagationPhaseRecord, OPTIONS, K>;
+    K extends keyof Isic0130CrosswalkEdge.Props = keyof Isic0130CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0130CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PropagationPhaseRecord.Props = keyof PropagationPhaseRecord.Props,
+    K extends keyof Isic0130CrosswalkEdge.Props = keyof Isic0130CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PropagationPhaseRecord extends $ObjectTypeDefinition {
+export interface Isic0130CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PropagationPhaseRecord';
-  primaryKeyApiName: 'phaseRecordId';
+  apiName: 'Isic0130CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PropagationPhaseRecord.ObjectSet;
-    props: PropagationPhaseRecord.Props;
-    linksType: PropagationPhaseRecord.Links;
-    strictProps: PropagationPhaseRecord.StrictProps;
-    requiredProps: 'phaseRecordId';
-    apiName: 'PropagationPhaseRecord';
-    description: 'A record tracking a specific phase (rooting, establishment, hardening-off) within a propagation batch lifecycle.';
-    displayName: 'Propagation Phase Record';
+    objectSet: Isic0130CrosswalkEdge.ObjectSet;
+    props: Isic0130CrosswalkEdge.Props;
+    linksType: Isic0130CrosswalkEdge.Links;
+    strictProps: Isic0130CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0130CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0130 concepts to external registries.';
+    displayName: 'ISIC-0130 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,42 +160,42 @@ export interface PropagationPhaseRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<PropagationBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic0130ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseRecordId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditLedgerEntryRef'
+       *   display name: 'CanonicalTargetId'
        */
-      auditLedgerEntryRef: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'ConceptNodeId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CompletedAt'
-       */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,33 +217,33 @@ export interface PropagationPhaseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApproved'
+       *   display name: 'MappingRelation'
        */
-      governorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseRecordId'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseRecordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'TargetConceptCode'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuccessRatePercent'
+       *   display name: 'TargetSchemeCode'
        */
-      successRatePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +257,21 @@ export interface PropagationPhaseRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PropagationPhaseRecord';
+    rid: 'ri.Isic0130CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'phaseRecordId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PropagationPhaseRecord = {
+export const Isic0130CrosswalkEdge = {
   type: 'object',
-  apiName: 'PropagationPhaseRecord',
+  apiName: 'Isic0130CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseRecordId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PropagationPhaseRecord',
+    rid: 'ri.Isic0130CrosswalkEdge',
   },
-} satisfies PropagationPhaseRecord & { internalDoNotUseMetadata: { rid: string } } as PropagationPhaseRecord;
+} satisfies Isic0130CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0130CrosswalkEdge;
